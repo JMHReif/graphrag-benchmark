@@ -1,0 +1,14 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### ENV file ###
+env.sh
+
+### Local notes ###
+scratch-notes.md
+.env
+
+
