@@ -3,6 +3,7 @@ target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+.DS_Store
 
 ### ENV file ###
 env.sh
@@ -11,4 +12,5 @@ env.sh
 scratch-notes.md
 .env
 
-
+### IntelliJ IDEA ###
+.idea
