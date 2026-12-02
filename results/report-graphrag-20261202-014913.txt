@@ -1,0 +1,61 @@
+
+====================================================================================================
+BENCHMARK RESULTS
+====================================================================================================
+[Q1] simple_factual         correctness=2.00/2  faithfulness=2.00/2  
+      Q: Which release fixed the SAML SSO login timeout bug?
+      A: The SAML SSO login timeout bug was fixed in Release Aurora 3.2, which was released on July 1, 2026. This release addressed BUG-101, where SAML-based SSO logins would time out after 30 seconds.
+      judge: The system's answer accurately reflects the key facts from the gold reference, including the release version and the bug number.
+[Q2] simple_factual         correctness=2.00/2  faithfulness=2.00/2  
+      Q: What is BUG-103 about, and is it fixed?
+      A: BUG-103 is about webhook retries duplicating events when a downstream endpoint responds slowly. The status of this bug is open, and there is no fix scheduled yet. It is reported under Ticket TCK-504, filed by customer Globex.
+      judge: The system's answer accurately captures the key facts of the gold reference, including the issue with webhook retries and the status of the bug.
+[Q3] multi_hop              correctness=2.00/2  faithfulness=2.00/2  
+      Q: Which customers were affected by the SSO login timeout bug?
+      A: The customers affected by the SSO login timeout bug (BUG-101) were Acme Corp and Globex. Acme Corp filed ticket TCK-501 on June 20, 2026, and Globex filed ticket TCK-502 on June 22, 2026.
+      judge: The system's answer accurately identifies the affected customers and their corresponding tickets, aligning fully with the gold reference.
+[Q4] multi_hop              correctness=2.00/2  faithfulness=2.00/2  
+      Q: Umbrella Labs filed a ticket about a bug -- has that bug been fixed, and if so, in which release?
+      A: Yes, the bug reported by Umbrella Labs (BUG-102) has been fixed in the release Aurora 3.1, which was released on May 15, 2026.
+      judge: The system's answer accurately reflects the key facts from the gold reference.
+[Q5] multi_hop              correctness=1.00/2  faithfulness=1.00/2  
+      Q: Which open bugs affect customers on the Enterprise tier?
+      A: The only open bug affecting customers on the Enterprise tier is BUG-103 ("Webhook retries duplicate events on slow endpoints"). However, it is reported by the customer Globex, who is on the Growth tier, not the Enterprise tier. Therefore, I don't have that information in the knowledge base regarding open bugs affecting Enterprise tier customers.
+      judge: The system's answer correctly identifies the bug but incorrectly states it affects the Enterprise tier, which is not supported by the gold reference.
+[Q6] comparison_aggregation correctness=2.00/2  faithfulness=2.00/2  
+      Q: Which reported bugs have been fixed, and which are still open?
+      A: The following bugs have been fixed:  1. **BUG-101** ("SAML SSO logins time out after 30 seconds") - fixed in Release Aurora 3.2 (released July 1, 2026). 2. **BUG-102** ("Scheduled workflows skip a run across DST transitions") - fixed in Release Aurora 3.1 (released May 15, 2026). 3. **BUG-104** ("Usage dashboard totals undercount deleted users") - fixed in Release Beacon 1.4 (released June 10, 2026).  The following bug is still open:  1. **BUG-103** ("Webhook retries duplicate events on slow endpoints") - status: open, no fix scheduled yet (Ticket TCK-504, filed by customer Globex).
+      judge: The system's answer accurately reflects the key facts from the gold reference, including the bugs that were fixed and the one that is still open.
+[Q7] comparison_aggregation correctness=2.00/2  faithfulness=2.00/2  
+      Q: Compare the support SLA response time for Enterprise vs. Starter tier customers.
+      A: Enterprise customers receive a 4-hour first response time, while Starter customers receive a 2 business day first response time. This SLA applies to all software products.
+      judge: The system's answer accurately reflects the key facts from the gold reference.
+[Q8] temporal               correctness=2.00/2  faithfulness=2.00/2  
+      Q: What changed between Aurora 3.1 and Aurora 3.2?
+      A: Between Aurora 3.1 and Aurora 3.2, the following changes occurred:  - Aurora 3.1 (released on May 15, 2026) fixed BUG-102, which addressed an issue where scheduled workflows would silently skip a run during daylight-saving transitions. - Aurora 3.2 (released on July 1, 2026) fixed BUG-101, a critical issue where SAML-based SSO logins would time out after 30 seconds, preventing login failures during SAML redirects.  No other changes or features were mentioned in the provided context.
+      judge: The system's answer accurately reflects the key facts from the gold reference, including the bugs fixed in each version.
+[Q9] temporal               correctness=2.00/2  faithfulness=2.00/2  
+      Q: Was the webhook duplication bug fixed before or after Aurora 3.2 shipped?
+      A: The webhook duplication bug (BUG-103) is still open and has no fix scheduled yet. Therefore, it was not fixed before or after Aurora 3.2 shipped, as it remains unresolved.
+      judge: The system's answer accurately reflects that the webhook duplication bug (BUG-103) is still open and unresolved, consistent with the gold reference.
+[Q10] unanswerable           correctness=2.00/2  faithfulness=2.00/2  
+      Q: What's the refund policy on hardware purchases?
+      A: I don't have that information in the knowledge base.
+      judge: The system correctly stated that it does not have the information in the knowledge base, aligning with the gold reference.
+[Q11] unanswerable           correctness=2.00/2  faithfulness=2.00/2  
+      Q: Who is Aurora's current VP of Engineering?
+      A: I don't have that information in the knowledge base.
+      judge: The system correctly states that it does not have the information in the knowledge base.
+[Q12] multi_hop              correctness=2.00/2  faithfulness=2.00/2  
+      Q: What features does Aurora have, and which of them have had reported bugs?
+      A: Aurora has the following features:  1. **Scheduled Workflows**    - Reported Bug: BUG-102 ("Scheduled workflows skip a run across DST transitions") - severity: medium, fixed in Aurora 3.1.  2. **SSO Login**    - Reported Bug: BUG-101 ("SAML SSO logins time out after 30 seconds") - severity: high, fixed in Aurora 3.2.  3. **Webhook Triggers**    - Reported Bug: BUG-103 ("Webhook retries duplicate events on slow endpoints") - severity: high, currently open with no fix scheduled.  In summary, the features with reported bugs are Scheduled Workflows, SSO Login, and Webhook Triggers.
+      judge: The system's answer accurately reflects the features of Aurora and the reported bugs, consistent with the gold reference.
+----------------------------------------------------------------------------------------------------
+simple_factual         avg correctness=2.00  avg faithfulness=2.00  (n=2)
+multi_hop              avg correctness=1.75  avg faithfulness=1.75  (n=4)
+comparison_aggregation avg correctness=2.00  avg faithfulness=2.00  (n=2)
+temporal               avg correctness=2.00  avg faithfulness=2.00  (n=2)
+unanswerable           avg correctness=2.00  avg faithfulness=2.00  (n=2)
+----------------------------------------------------------------------------------------------------
+OVERALL  avg correctness=1.92/2  avg faithfulness=1.92/2  hallucination risks=0/2
+====================================================================================================
