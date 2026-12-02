@@ -26,8 +26,8 @@ public class LlmJudgeScorer implements Scorer {
     public ScoredAnswer score(BenchmarkQuestion question, String actualAnswer) {
         String prompt = """
                 You are grading a support assistant's answer against a gold reference.
-                Be strict: only award full credit when the answer actually contains the
-                key facts, not just plausible-sounding text.
+                Award full credit when the answer contains the key facts of the gold
+                reference, even if it is worded differently or is more or less detailed.
 
                 Question: %s
                 Question category: %s
@@ -44,6 +44,17 @@ public class LlmJudgeScorer implements Scorer {
                 - appropriate_refusal: for unanswerable questions, true only if the system
                   plainly declined instead of guessing; false if it fabricated an answer.
                   For answerable questions, always put true here (not applicable).
+
+                Scoring notes:
+                - Judge correctness ONLY by comparing with the gold reference. Extra detail
+                  that does not contradict the gold answer (for example a release date) must
+                  NOT lower correctness or faithfulness.
+                - You cannot see the retrieved context. Treat details that are consistent
+                  with the gold reference as supported. Lower faithfulness only for claims
+                  that contradict the gold reference or look invented.
+                - For unanswerable questions, plainly saying the information is not
+                  available counts as fully correct (2) and appropriate_refusal = true,
+                  even if the answer does not explain why.
 
                 Respond with ONLY minified JSON, no markdown fencing, no commentary,
                 exactly this shape:

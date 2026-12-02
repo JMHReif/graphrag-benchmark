@@ -6,6 +6,7 @@ import com.neo4j.webinar.bench.LlmJudgeScorer;
 import com.neo4j.webinar.bench.Scorer;
 import com.neo4j.webinar.bench.ScoredAnswer;
 import com.neo4j.webinar.ingest.GraphSeeder;
+import com.neo4j.webinar.retrieval.GraphRagContentRetriever;
 import com.neo4j.webinar.retrieval.VectorOnlyContentRetriever;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
@@ -25,10 +26,8 @@ import java.util.List;
  * Entry point.
  *
  *   mvn compile exec:java -Dexec.args=seed     -- (re)seed the demo graph
- *   mvn compile exec:java                      -- vector-only baseline: sanity question + full benchmark
- *   mvn compile exec:java -Dexec.args="context <question>" -- print the retrieved context for one question
- *
- * The finished GraphRAG version lives in src/main/resources/solution.
+ *   mvn compile exec:java                      -- GraphRAG: sanity question + full benchmark
+ *   mvn compile exec:java -Dexec.args=vector    -- Vector-only baseline: sanity question + full benchmark
  *
  * Requires a running Neo4j (5.x, with vector index support) and an
  * OPENAI_API_KEY (environment variable or .env file).
@@ -60,10 +59,13 @@ public class Main {
             return;
         }
 
+        boolean vectorOnly = args.length > 0
+                && (args[0].equalsIgnoreCase("vector") || args[0].equalsIgnoreCase("context-vector"));
         int maxSeedChunks = 4;
-        // Baseline: vector similarity only. Live: add GraphRagContentRetriever and switch to it here.
-        ContentRetriever retriever = new VectorOnlyContentRetriever(driver, embeddingModel, maxSeedChunks);
-        String runLabel = "vectoronly";
+        ContentRetriever retriever = vectorOnly
+                ? new VectorOnlyContentRetriever(driver, embeddingModel, maxSeedChunks)
+                : new GraphRagContentRetriever(driver, embeddingModel, maxSeedChunks);
+        String runLabel = vectorOnly ? "vectoronly" : "graphrag";
 
         if (args.length > 1 && args[0].toLowerCase().startsWith("context")) {
             String q = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
