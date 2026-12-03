@@ -7,3 +7,8 @@ If live coding goes sideways, restore the working version from the project root:
 
 Then run:  mvn compile exec:java                       (GraphRAG)
            mvn compile exec:java -Dexec.args=vector    (vector-only baseline)
+
+To see what the model is given for one question (GraphRAG, or context-vector for the baseline):
+           mvn -q compile exec:java -Dexec.args="context Which open bugs affect customers on the Enterprise tier?"
+
+The same finished code is on the solution-test branch.
