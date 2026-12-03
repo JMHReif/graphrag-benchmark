@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * Loads a small "software support" knowledge graph into Neo4j:
  *
- *   (:Product)-[:HAS_FEATURE]->(:Feature)
+ *   (:Feature)-[:PART_OF]->(:Product)
  *   (:Release)-[:OF_PRODUCT]->(:Product)
  *   (:Release)-[:FIXES]->(:Bug)-[:AFFECTS]->(:Feature)
  *   (:Customer)-[:SUBSCRIBES_TO]->(:Product)
